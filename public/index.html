@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; color: #1a1a1a; }
+      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      ul { padding: 0; margin: 12px 0 24px; }
+      input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #f7f7f7; cursor: pointer; flex-shrink: 0; }
+      button:hover:not(:disabled) { background: #eaeaea; }
+      button:disabled { opacity: 0.65; cursor: default; }
+      .btn-remove { border-color: #e0b4b4; background: #fff5f5; color: #9b1c1c; }
+      .btn-remove:hover:not(:disabled) { background: #ffe3e3; }
+      .empty { color: #555; font-size: 14px; }
+      .status { padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 12px 0; background: #f4f4f4; }
+      .status.error { background: #fff5f5; color: #9b1c1c; border: 1px solid #e0b4b4; }
+      h2 { margin-top: 24px; border-top: 1px solid #eee; padding-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <h1>Jobs</h1>
+    <input id="search" placeholder="Search by title, company or place" />
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <ul id="jobs"></ul>
+    <p id="jobs-empty" class="empty" hidden>No matching jobs found.</p>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved Jobs <span id="saved-count"></span></h2>
+      <p id="saved-empty" class="empty">No saved jobs yet. Click Save on any job listing above.</p>
+      <ul id="saved-jobs"></ul>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
